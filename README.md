@@ -48,7 +48,8 @@ Download the latest `.AppImage` or `.deb` from the [Releases](https://github.com
 ### 3. Building for Production
 To create a production build (AppImage & Deb):
 ```bash
-npm run tauri build
+# Recommended build command for modern Linux distros
+NO_STRIP=true npm run tauri build
 ```
 Artifacts will be output to `src-tauri/target/release/bundle/`.
 
@@ -58,7 +59,22 @@ To fetch the latest PHPMyAdmin version from GitHub and sync the app version:
 npm run update-pma
 ```
 
+## Troubleshooting
+
+### AppImage Build Failure
+If `npm run tauri build` fails with `failed to run linuxdeploy`:
+1. **Missing libfuse2**: Ensure `libfuse2` is installed on your system (`sudo apt install libfuse2`).
+2. **Strip Error**: If the error mentions `Strip call failed` or `unknown type [0x13] section .relr.dyn`, use the `NO_STRIP=true` flag as shown above.
+3. **FUSE Support**: If building inside a container or VM without FUSE, try:
+   ```bash
+   APPIMAGE_EXTRACT_AND_RUN=1 npm run tauri build
+   ```
+
+### PHP Server Issues
+- Ensure the `phpMyAdmin` folder exists in the project root.
+- If the app shows a connection error, verify that the bundled PHP binary is correctly located in `src-tauri/bin/`.
+
 ## License
 MIT License. See [LICENSE](./LICENSE) for details.
 
-Copyright (c) 2024 Broadway Web Services. All Rights Reserved.
+Copyright (c) 2025 Broadway Web Services. All Rights Reserved.
