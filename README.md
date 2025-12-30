@@ -59,7 +59,20 @@ To fetch the latest PHPMyAdmin version from GitHub and sync the app version:
 npm run update-pma
 ```
 
-## Troubleshooting
+### Verifying and Logging
+To check if the application is running correctly or to debug issues:
+1. **Navigate to the AppImage directory**:
+   ```bash
+   cd src-tauri/target/release/bundle/appimage/
+   ```
+2. **Run with terminal logging**:
+   ```bash
+   ./PHPMyAdminNative_0.1.0_amd64.AppImage
+   ```
+3. **Advanced Logging**: To see detailed Tauri and internal server logs:
+   ```bash
+   RUST_LOG=info ./PHPMyAdminNative_0.1.0_amd64.AppImage
+   ```
 
 ### AppImage Build Failure
 If `npm run tauri build` fails with `failed to run linuxdeploy`:

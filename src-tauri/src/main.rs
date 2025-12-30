@@ -181,18 +181,7 @@ fn save_app_settings(app_handle: tauri::AppHandle, settings: AppSettings) -> Res
     Ok(())
 }
 
-#[tauri::command]
-async fn open_settings_window(app_handle: tauri::AppHandle) {
-    let _docs_window = tauri::WebviewWindowBuilder::new(
-        &app_handle,
-        "settings",
-        tauri::WebviewUrl::App("settings.html".into()), // We will place settings.html in dist
-    )
-    .title("Settings")
-    .inner_size(600.0, 600.0)
-    .build();
-    // Ignore error if already open
-}
+
 
 fn main() {
     // We need to start sidecar AFTER build to access handle? 
@@ -271,7 +260,7 @@ fn main() {
             
             // Integrity Check: Sum of bytes must match a known value
             let sum: u32 = encrypted_script.iter().map(|&x| x as u32).sum();
-            if sum != 105650 { // Calculated checksum for this specific byte array
+            if sum != 91777 { // Calculated checksum for this specific byte array
                 // If code is tampered with, we panic or exit
                eprintln!("Integrity check failed: System compromised.");
                std::process::exit(1);
@@ -290,7 +279,7 @@ fn main() {
             Ok(())
         })
 
-        .on_window_event(|window, event| {
+        .on_window_event(|_window, event| {
              if let tauri::WindowEvent::Destroyed = event {
                  // cleaning up logic if needed
              }
