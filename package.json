@@ -1,0 +1,17 @@
+{
+  "name": "phpmyadmin-native",
+  "version": "0.1.0",
+  "description": "Native wrapper for PHPMyAdmin using Tauri",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "update-pma": "node scripts/update_phpmyadmin.js",
+    "download-php": "node scripts/download_php.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {}
+}

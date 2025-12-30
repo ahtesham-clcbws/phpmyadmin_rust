@@ -1,0 +1,23 @@
+# Node
+node_modules
+dist
+.DS_Store
+
+# Rust
+src-tauri/target/
+src-tauri/Cargo.lock
+
+# PHPMyAdmin
+phpMyAdmin/
+!phpMyAdmin/.gitkeep
+scripts/temp_extract/
+
+# Build Output
+release/
+bundle/
+*.AppImage
+*.deb
+
+# Editor
+.vscode/
+.idea/

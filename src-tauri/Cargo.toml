@@ -1,0 +1,17 @@
+[package]
+name = "phpmyadmin-native"
+version = "0.1.0"
+description = "PHPMyAdmin Native Wrapper"
+authors = ["Antigravity"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+anyhow = "1.0"
+
